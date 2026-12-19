@@ -75,6 +75,22 @@ fix_default_set() {
             \cp -f "$BASE_PATH/files/misc/tempinfo" "$BUILD_DIR/package/emortal/autocore/files/tempinfo"
         fi
     fi
+
+    # VirtualHere USB Server（闭源 ARM64 二进制，随仓库 files 注入，不走 opkg）
+    # init 脚本与 LuCI 界面由 luci-app-virtualhere 包提供，这里只注入二进制与配置
+    if [ -f "$BASE_PATH/files/usr/bin/vhusbd" ]; then
+        install -Dm755 "$BASE_PATH/files/usr/bin/vhusbd" "$BUILD_DIR/package/base-files/files/usr/bin/vhusbd"
+        install -Dm644 "$BASE_PATH/files/etc/vhusbd.conf" "$BUILD_DIR/package/base-files/files/etc/vhusbd.conf"
+        install -Dm644 "$BASE_PATH/files/etc/config/virtualhere" "$BUILD_DIR/package/base-files/files/etc/config/virtualhere"
+    fi
+    # LuCI 默认语言设为简体中文（首次开机执行）
+    if [ -f "$BASE_PATH/files/etc/uci-defaults/996_luci_lang_zh_cn" ]; then
+        install -Dm755 "$BASE_PATH/files/etc/uci-defaults/996_luci_lang_zh_cn" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/996_luci_lang_zh_cn"
+    fi
+    # LuCI 主题锁定为 Vantage（首次开机执行，配置层兜底）
+    if [ -f "$BASE_PATH/files/etc/uci-defaults/997_luci_theme_vantage" ]; then
+        install -Dm755 "$BASE_PATH/files/etc/uci-defaults/997_luci_theme_vantage" "$BUILD_DIR/package/base-files/files/etc/uci-defaults/997_luci_theme_vantage"
+    fi
 }
 
 install_opkg_distfeeds() {

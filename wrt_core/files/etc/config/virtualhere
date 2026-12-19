@@ -1,0 +1,4 @@
+config virtualhere 'main'
+	option enabled '1'
+	option binary_path '/usr/bin/vhusbd'
+	option config_path '/etc/vhusbd.conf'
