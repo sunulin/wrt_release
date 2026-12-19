@@ -1,0 +1,15 @@
+#!/bin/sh
+# 首次开机把 LuCI 主题锁定为 Vantage，防止升级/保留旧配置时回退到 bootstrap
+[ -f /etc/config/luci ] || exit 0
+
+# 注册 Vantage 主题条目（若缺失）
+uci -q get luci.themes.Vantage >/dev/null 2>&1 || uci set luci.themes.Vantage='/luci-static/vantage'
+
+# 强制 mediaurlbase 指向 vantage（25.12 用 luci.main.mediaurlbase 决定主题）
+cur="$(uci -q get luci.main.mediaurlbase 2>/dev/null)"
+case "$cur" in
+    */luci-static/vantage*) : ;;   # 已是 vantage，保持不变
+    *) uci set luci.main.mediaurlbase='/luci-static/vantage' ;;
+esac
+uci commit luci 2>/dev/null
+exit 0

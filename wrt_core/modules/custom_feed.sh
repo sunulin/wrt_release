@@ -120,6 +120,8 @@ install_custom_feed() {
         "huchd0/luci-app-netwiz|https://github.com/huchd0/luci-app-netwiz.git|master|luci-app-netwiz"
         "sbwml/luci-app-mosdns|https://github.com/sbwml/luci-app-mosdns.git|v5|mosdns luci-app-mosdns geo2txt"
         "Openwrt-Passwall/openwrt-passwall|https://github.com/Openwrt-Passwall/openwrt-passwall.git|main|luci-app-passwall"
+        "lmq8267/luci-app-vnt|https://github.com/lmq8267/luci-app-vnt.git|main|vnt luci-app-vnt"
+        "altman08/luci-app-virtualhere|https://github.com/altman08/luci-app-virtualhere.git|main|luci-app-virtualhere"
     )
 
     feeds_path=$(get_feeds_path)
